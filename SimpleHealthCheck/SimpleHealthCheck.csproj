@@ -7,7 +7,7 @@
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <PackageId>SimpleHealthChecks</PackageId>
     <Title>Simple Health Checks for ASP.NET Core</Title>
-    <Version>0.1.0-beta</Version>
+    <Version>0.1.1-beta</Version>
     <Authors>Adam O'Neil</Authors>
     <Description>Offer a collection of named health checks for your web app with rate-limiting support</Description>
     <Copyright>Copyright (c) 2026 Adam O'Neil</Copyright>
