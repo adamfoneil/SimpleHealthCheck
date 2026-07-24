@@ -13,6 +13,8 @@
     <Copyright>Copyright (c) 2026 Adam O'Neil</Copyright>
     <PackageReadmeFile>readme.md</PackageReadmeFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/adamfoneil/SimpleHealthCheck</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/adamfoneil/SimpleHealthCheck</RepositoryUrl>
   </PropertyGroup>
 
 	<ItemGroup>
