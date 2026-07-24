@@ -23,9 +23,11 @@ public static class StartupExtensions
         }
     }
 
-    public static void MapSimpleHealthCheck(this IEndpointRouteBuilder routeBuilder, TimeSpan coolOffPeriod)
-    {
-        routeBuilder.MapHealthChecks("/api/health", new()
+    public static void MapSimpleHealthCheck(this IEndpointRouteBuilder routeBuilder, TimeSpan coolOffPeriod, string? route = null)
+    {        
+        route ??= "/api/health";
+
+        routeBuilder.MapHealthChecks(route, new()
         {
             ResultStatusCodes = AlwaysSuccess(),
             ResponseWriter = WriteJsonResponse
