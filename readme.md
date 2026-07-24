@@ -1,4 +1,4 @@
-With this, I was looking for a very simple way to wire up health checks into ASP.NET Core web apps, in particular a database connectivity check. Because such endpoints are (typically) public and can be abused, I wanted to make it very easy to add rate limiting. I find the [rate limiting middelware](https://learn.microsoft.com/en-us/aspnet/core/performance/rate-limit?view=aspnetcore-10.0) overly complex to setup from scratch, so I wanted a simplified wrapper that accepts a `TimeSpan` cooling off period between calls.
+With this, I was looking for a very simple way to wire up health checks into ASP.NET Core web apps, in particular a database connectivity check. Because such endpoints are (typically) public and can be abused, I wanted to make it very easy to add rate limiting. I find the [rate limiting middelware](https://learn.microsoft.com/en-us/aspnet/core/performance/rate-limit?view=aspnetcore-10.0) overly complex to setup from scratch for this use case, so I wanted a simplified wrapper that accepts a `TimeSpan` cooling off period between calls.
 
 You'd set this up in your app like this in Program.cs:
 
