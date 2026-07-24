@@ -9,17 +9,28 @@ builder.Services.AddSimpleHealthChecks([
 ]);
 ```
 
-Implement your health check methods like this. This is just an example using Sqlite.
+Implement your health check methods like this. This is just an example using Sqlite, showing you can add logging within a failed check.
 
 ```csharp
 async Task<HealthCheckResult> CheckMyDatabaseAsync(IServiceProvider provider)
 {
-    var connection = provider.GetRequiredService<SqliteConnection>();
-    await connection.OpenAsync();
-    var command = connection.CreateCommand();
-    command.CommandText = "SELECT 1";
-    await command.ExecuteScalarAsync();
-    return HealthCheckResult.Healthy("SQLite connection is healthy");
+    var logger = provider.GetRequiredService<ILogger<Program>>();
+
+    try
+    {
+        var connection = provider.GetRequiredService<SqliteConnection>();
+        await connection.OpenAsync();
+        var command = connection.CreateCommand();
+        command.CommandText = "SELECT 1";
+        await command.ExecuteScalarAsync();
+    
+        return HealthCheckResult.Healthy("SQLite connection is healthy");
+    }
+    catch (Exception exc)
+    {
+        logger.LogError(exc, "Error in health check");
+        return HealthCheckResult.Unhealthy("Oh no!!!!");
+    }
 }
 ```
 
