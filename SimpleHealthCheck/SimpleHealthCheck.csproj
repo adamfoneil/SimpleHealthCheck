@@ -15,6 +15,7 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/adamfoneil/SimpleHealthCheck</PackageProjectUrl>
     <RepositoryUrl>https://github.com/adamfoneil/SimpleHealthCheck</RepositoryUrl>
+    <Company>Adam O'Neil</Company>
   </PropertyGroup>
 
 	<ItemGroup>
