@@ -7,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddLogging();
 
 builder.Services.AddSingleton(_ => new SqliteConnection(builder.Configuration.GetConnectionString("DefaultConnection")));
 
@@ -31,12 +32,28 @@ app.Run();
 
 async Task<HealthCheckResult> CheckMyDb(IServiceProvider provider)
 {
-    var connection = provider.GetRequiredService<SqliteConnection>();
-    await connection.OpenAsync();
-    var command = connection.CreateCommand();
-    command.CommandText = "SELECT 1";
-    await command.ExecuteScalarAsync();
-    return HealthCheckResult.Healthy("SQLite connection is healthy");
+    var logger = provider.GetRequiredService<ILogger<Program>>();
+
+    try
+    {
+        var connection = provider.GetRequiredService<SqliteConnection>();
+        await connection.OpenAsync();
+        var command = connection.CreateCommand();
+        command.CommandText = "SELECT 1";
+        await command.ExecuteScalarAsync();
+
+        if (Random.Shared.NextDouble() < 0.25)
+        {
+            throw new Exception("Simulated connectivity problem");
+        }
+            
+        return HealthCheckResult.Healthy("SQLite connection is healthy");
+    }
+    catch (Exception exc)
+    {
+        logger.LogError(exc, "Error in health check");
+        return HealthCheckResult.Unhealthy("Oh no!!!!");
+    }
 }
 
 // this is just a fake health check to show that we can have multiple
