@@ -39,3 +39,5 @@ Then in your mapping section, you map your health checks with with a `TimeSpan` 
 ```csharp
 app.MapSimpleHealthCheck(TimeSpan.FromSeconds(30));
 ```
+
+NuGet package: [SimpleHealthChecks](https://www.nuget.org/packages/SimpleHealthChecks)
